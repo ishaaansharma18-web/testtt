@@ -1,0 +1,765 @@
+<p>
+    &lt;!DOCTYPE html&gt;
+</p>
+<p>
+    &lt;html lang="en"&gt;
+</p>
+<p>
+    &lt;head&gt;
+</p>
+<p>
+      &lt;meta charset="UTF-8" /&gt;
+</p>
+<p>
+      &lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /&gt;
+</p>
+<p>
+      &lt;title&gt;Shreya Singh Will you be my Valentine?&lt;/title&gt;
+</p>
+<p>
+      &lt;!-- Confetti library --&gt;
+</p>
+<p>
+      &lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"&gt;&lt;/script&gt;
+</p>
+<p>
+      &lt;style&gt;
+</p>
+<p>
+        :root {
+</p>
+<p>
+          --bg1: #ffd6e7;
+</p>
+<p>
+          --bg2: #ffeef6;
+</p>
+<p>
+          --card: #ffffffcc;
+</p>
+<p>
+          --yes: #ff3b7a;
+</p>
+<p>
+          --yesHover: #ff1f68;
+</p>
+<p>
+        }
+</p>
+<p>
+        * { box-sizing: border-box; }
+</p>
+<p>
+        body {
+</p>
+<p>
+          margin: 0;
+</p>
+<p>
+          min-height: 100svh;
+</p>
+<p>
+          display: grid;
+</p>
+<p>
+          place-items: center;
+</p>
+<p>
+          background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+</p>
+<p>
+          font-family: system-ui, sans-serif;
+</p>
+<p>
+          overflow: hidden;
+</p>
+<p>
+          padding: 16px;
+</p>
+<p>
+        }
+</p>
+<p>
+        /* FULL-SCREEN CONFETTI CANVAS */
+</p>
+<p>
+        #confettiCanvas {
+</p>
+<p>
+          position: fixed;
+</p>
+<p>
+          inset: 0;
+</p>
+<p>
+          width: 100vw;
+</p>
+<p>
+          height: 100vh;
+</p>
+<p>
+          pointer-events: none;
+</p>
+<p>
+          z-index: 9999;
+</p>
+<p>
+        }
+</p>
+<p>
+        .card {
+</p>
+<p>
+          width: min(720px, 92vw);
+</p>
+<p>
+          padding: 26px 22px;
+</p>
+<p>
+          background: var(--card);
+</p>
+<p>
+          backdrop-filter: blur(10px);
+</p>
+<p>
+          border-radius: 22px;
+</p>
+<p>
+          text-align: center;
+</p>
+<p>
+          box-shadow: 0 18px 60px rgba(0,0,0,.15);
+</p>
+<p>
+        }
+</p>
+<p>
+        .art {
+</p>
+<p>
+          width: min(260px, 80vw);
+</p>
+<p>
+          margin: 0 auto 10px;
+</p>
+<p>
+          display: block;
+</p>
+<p>
+          filter: drop-shadow(0 10px 14px rgba(0,0,0,.12));
+</p>
+<p>
+        }
+</p>
+<p>
+        h1 {
+</p>
+<p>
+          font-size: clamp(26px, 4vw, 44px);
+</p>
+<p>
+          margin: 12px 0 18px;
+</p>
+<p>
+        }
+</p>
+<p>
+        .button-zone {
+</p>
+<p>
+          position: relative;
+</p>
+<p>
+          width: min(520px, 92%);
+</p>
+<p>
+          height: 150px;
+</p>
+<p>
+          margin: 0 auto;
+</p>
+<p>
+          touch-action: none;
+</p>
+<p>
+        }
+</p>
+<p>
+        button {
+</p>
+<p>
+          position: absolute;
+</p>
+<p>
+          top: 50%;
+</p>
+<p>
+          transform: translateY(-50%);
+</p>
+<p>
+          padding: 16px 24px;
+</p>
+<p>
+          font-size: 18px;
+</p>
+<p>
+          font-weight: 800;
+</p>
+<p>
+          border-radius: 999px;
+</p>
+<p>
+          border: none;
+</p>
+<p>
+          cursor: pointer;
+</p>
+<p>
+          box-shadow: 0 10px 24px rgba(0,0,0,.14);
+</p>
+<p>
+          user-select: none;
+</p>
+<p>
+          -webkit-tap-highlight-color: transparent;
+</p>
+<p>
+          transition: transform .12s ease, background .12s ease;
+</p>
+<p>
+        }
+</p>
+<p>
+        #yesBtn {
+</p>
+<p>
+          left: 18%;
+</p>
+<p>
+          background: var(--yes);
+</p>
+<p>
+          color: #fff;
+</p>
+<p>
+        }
+</p>
+<p>
+        #yesBtn:hover { background: var(--yesHover); }
+</p>
+<p>
+        #noBtn {
+</p>
+<p>
+          left: 62%;
+</p>
+<p>
+          background: #e5e7eb;
+</p>
+<p>
+          color: #111827;
+</p>
+<p>
+        }
+</p>
+<p>
+        .hint {
+</p>
+<p>
+          margin-top: 10px;
+</p>
+<p>
+          font-size: 13px;
+</p>
+<p>
+          opacity: .7;
+</p>
+<p>
+        }
+</p>
+<p>
+        .result {
+</p>
+<p>
+          display: none;
+</p>
+<p>
+          margin-top: 18px;
+</p>
+<p>
+          animation: pop .35s ease;
+</p>
+<p>
+        }
+</p>
+<p>
+        .result h2 {
+</p>
+<p>
+          font-size: clamp(30px, 4.5vw, 46px);
+</p>
+<p>
+          margin: 10px 0;
+</p>
+<p>
+        }
+</p>
+<p>
+        .fireworks {
+</p>
+<p>
+          width: min(380px, 90vw);
+</p>
+<p>
+          margin: 0 auto;
+</p>
+<p>
+          display: block;
+</p>
+<p>
+        }
+</p>
+<p>
+        @keyframes pop {
+</p>
+<p>
+          from { transform: scale(.96); opacity: 0; }
+</p>
+<p>
+          to { transform: scale(1); opacity: 1; }
+</p>
+<p>
+        }
+</p>
+<p>
+      &lt;/style&gt;
+</p>
+<p>
+    &lt;/head&gt;
+</p>
+<p>
+    &lt;body&gt;
+</p>
+<p>
+      &lt;canvas id="confettiCanvas"&gt;&lt;/canvas&gt;
+</p>
+<p>
+      &lt;main class="card"&gt;
+</p>
+<p>
+        &lt;!-- ANIMAL WITH HEART --&gt;
+</p>
+<p>
+        &lt;svg class="art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"&gt;
+</p>
+<p>
+          &lt;defs&gt;
+</p>
+<p>
+            &lt;linearGradient id="fur" x1="0" x2="1"&gt;
+</p>
+<p>
+              &lt;stop offset="0" stop-color="#f7c7a1"/&gt;
+</p>
+<p>
+              &lt;stop offset="1" stop-color="#f2a97b"/&gt;
+</p>
+<p>
+            &lt;/linearGradient&gt;
+</p>
+<p>
+            &lt;linearGradient id="heart" x1="0" x2="1"&gt;
+</p>
+<p>
+              &lt;stop offset="0" stop-color="#ff4d7d"/&gt;
+</p>
+<p>
+              &lt;stop offset="1" stop-color="#ff1f68"/&gt;
+</p>
+<p>
+            &lt;/linearGradient&gt;
+</p>
+<p>
+          &lt;/defs&gt;
+</p>
+<p>
+          &lt;path d="M250 50 C250 33 270 25 282 38
+</p>
+<p>
+                   C294 25 314 33 314 50
+</p>
+<p>
+                   C314 78 282 92 282 106
+</p>
+<p>
+                   C282 92 250 78 250 50Z"
+</p>
+<p>
+                fill="url(#heart)"/&gt;
+</p>
+<p>
+          &lt;path d="M90 120 C90 70 140 40 190 60
+</p>
+<p>
+                   C240 40 290 70 290 120
+</p>
+<p>
+                   C290 180 240 210 190 210
+</p>
+<p>
+                   C140 210 90 180 90 120Z"
+</p>
+<p>
+                fill="url(#fur)"/&gt;
+</p>
+<p>
+          &lt;path d="M110 92 L95 55 L140 78 Z" fill="#f2a97b"/&gt;
+</p>
+<p>
+          &lt;path d="M270 92 L285 55 L240 78 Z" fill="#f2a97b"/&gt;
+</p>
+<p>
+          &lt;circle cx="160" cy="130" r="8"/&gt;
+</p>
+<p>
+          &lt;circle cx="220" cy="130" r="8"/&gt;
+</p>
+<p>
+          &lt;path d="M190 144 C186 144 182 148 182 152
+</p>
+<p>
+                   C182 160 190 164 190 170
+</p>
+<p>
+                   C190 164 198 160 198 152
+</p>
+<p>
+                   C198 148 194 144 190 144Z"
+</p>
+<p>
+                fill="#ff7aa2"/&gt;
+</p>
+<p>
+        &lt;/svg&gt;
+</p>
+<p>
+        &lt;h1&gt;nirali will you be my valentine?&lt;/h1&gt;
+</p>
+<p>
+        &lt;section class="button-zone" id="zone"&gt;
+</p>
+<p>
+          &lt;button id="yesBtn"&gt;Yes&lt;/button&gt;
+</p>
+<p>
+          &lt;button id="noBtn"&gt;No&lt;/button&gt;
+</p>
+<p>
+        &lt;/section&gt;
+</p>
+<p>
+        &lt;!-- HINT --&gt;
+</p>
+<p>
+        &lt;div class="hint" id="hint"&gt;“No” seems a bit shy 😈&lt;/div&gt;
+</p>
+<p>
+        &lt;section class="result" id="result"&gt;
+</p>
+<p>
+          &lt;h2&gt;YAY! 🎉&lt;/h2&gt;
+</p>
+<p>
+          &lt;img
+</p>
+<p>
+            class="fireworks"
+</p>
+<p>
+            src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
+</p>
+<p>
+            alt="Fireworks"
+</p>
+<p>
+          /&gt;
+</p>
+<p>
+        &lt;/section&gt;
+</p>
+<p>
+      &lt;/main&gt;
+</p>
+<p>
+      &lt;script&gt;
+</p>
+<p>
+        const zone = document.getElementById("zone");
+</p>
+<p>
+        const yesBtn = document.getElementById("yesBtn");
+</p>
+<p>
+        const noBtn = document.getElementById("noBtn");
+</p>
+<p>
+        const result = document.getElementById("result");
+</p>
+<p>
+        const hint = document.getElementById("hint");
+</p>
+<p>
+        /* ---------- CONFETTI ---------- */
+</p>
+<p>
+        const confettiCanvas = document.getElementById("confettiCanvas");
+</p>
+<p>
+        function resizeConfettiCanvas() {
+</p>
+<p>
+          const dpr = Math.max(1, window.devicePixelRatio || 1);
+</p>
+<p>
+          confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+</p>
+<p>
+          confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+</p>
+<p>
+          confettiCanvas.style.width = "100vw";
+</p>
+<p>
+          confettiCanvas.style.height = "100vh";
+</p>
+<p>
+        }
+</p>
+<p>
+        resizeConfettiCanvas();
+</p>
+<p>
+        window.addEventListener("resize", resizeConfettiCanvas);
+</p>
+<p>
+        window.addEventListener("orientationchange", () =&gt; setTimeout(resizeConfettiCanvas, 150));
+</p>
+<p>
+        const confettiInstance = confetti.create(confettiCanvas, {
+</p>
+<p>
+          resize: false,
+</p>
+<p>
+          useWorker: true
+</p>
+<p>
+        });
+</p>
+<p>
+        function fullScreenConfetti() {
+</p>
+<p>
+          const end = Date.now() + 1600;
+</p>
+<p>
+          (function frame() {
+</p>
+<p>
+            confettiInstance({
+</p>
+<p>
+              particleCount: 12,
+</p>
+<p>
+              spread: 90,
+</p>
+<p>
+              startVelocity: 45,
+</p>
+<p>
+              ticks: 180,
+</p>
+<p>
+              origin: { x: Math.random(), y: Math.random() * 0.3 }
+</p>
+<p>
+            });
+</p>
+<p>
+            if (Date.now() &lt; end) requestAnimationFrame(frame);
+</p>
+<p>
+          })();
+</p>
+<p>
+          setTimeout(() =&gt; {
+</p>
+<p>
+            confettiInstance({
+</p>
+<p>
+              particleCount: 300,
+</p>
+<p>
+              spread: 140,
+</p>
+<p>
+              startVelocity: 60,
+</p>
+<p>
+              ticks: 220,
+</p>
+<p>
+              origin: { x: 0.5, y: 0.55 }
+</p>
+<p>
+            });
+</p>
+<p>
+          }, 300);
+</p>
+<p>
+        }
+</p>
+<p>
+        /* ---------- YES BUTTON GROWS ---------- */
+</p>
+<p>
+        let yesScale = 1;
+</p>
+<p>
+        function growYes() {
+</p>
+<p>
+          yesScale = Math.min(2.2, yesScale + 0.1);
+</p>
+<p>
+          yesBtn.style.transform = `translateY(-50%) scale(${yesScale})`;
+</p>
+<p>
+        }
+</p>
+<p>
+        /* ---------- NO BUTTON RUNS AWAY ---------- */
+</p>
+<p>
+        function clamp(n, min, max) {
+</p>
+<p>
+          return Math.max(min, Math.min(max, n));
+</p>
+<p>
+        }
+</p>
+<p>
+        function moveNo(px, py) {
+</p>
+<p>
+          const z = zone.getBoundingClientRect();
+</p>
+<p>
+          const b = noBtn.getBoundingClientRect();
+</p>
+<p>
+          let dx = (b.left + b.width / 2) - px;
+</p>
+<p>
+          let dy = (b.top + b.height / 2) - py;
+</p>
+<p>
+          let mag = Math.hypot(dx, dy) || 1;
+</p>
+<p>
+          dx /= mag;
+</p>
+<p>
+          dy /= mag;
+</p>
+<p>
+          let newLeft = (b.left - z.left) + dx * 150;
+</p>
+<p>
+          let newTop  = (b.top - z.top) + dy * 150;
+</p>
+<p>
+          newLeft = clamp(newLeft, 0, z.width - b.width);
+</p>
+<p>
+          newTop  = clamp(newTop, 0, z.height - b.height);
+</p>
+<p>
+          noBtn.style.left = newLeft + "px";
+</p>
+<p>
+          noBtn.style.top = newTop + "px";
+</p>
+<p>
+          noBtn.style.transform = "none";
+</p>
+<p>
+          growYes();
+</p>
+<p>
+        }
+</p>
+<p>
+        zone.addEventListener("pointermove", e =&gt; {
+</p>
+<p>
+          const b = noBtn.getBoundingClientRect();
+</p>
+<p>
+          const d = Math.hypot(
+</p>
+<p>
+            (b.left + b.width / 2) - e.clientX,
+</p>
+<p>
+            (b.top + b.height / 2) - e.clientY
+</p>
+<p>
+          );
+</p>
+<p>
+          if (d &lt; 140) moveNo(e.clientX, e.clientY);
+</p>
+<p>
+        });
+</p>
+<p>
+        noBtn.addEventListener("click", e =&gt; e.preventDefault());
+</p>
+<p>
+        /* ---------- YES CLICK ---------- */
+</p>
+<p>
+        yesBtn.addEventListener("click", () =&gt; {
+</p>
+<p>
+          zone.style.display = "none";
+</p>
+<p>
+          hint.style.display = "none";     // HIDE THE HINT
+</p>
+<p>
+          result.style.display = "block";
+</p>
+<p>
+          resizeConfettiCanvas();
+</p>
+<p>
+          fullScreenConfetti();
+</p>
+<p>
+        });
+</p>
+<p>
+      &lt;/script&gt;
+</p>
+<p>
+    &lt;/body&gt;
+</p>
+<p>
+    &lt;/html&gt;
+</p>
